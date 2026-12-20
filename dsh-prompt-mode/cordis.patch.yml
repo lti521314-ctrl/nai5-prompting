@@ -1,0 +1,70 @@
+# DeepSeek Harness · NAI5 提示词模式
+#
+# 该 preset 只在用户新建对话并选择「提示词模式」时生效：
+# - 用 includeDefaultRoots: false 隔离技能目录，只加载本包内的 nai5-prompting
+#   和 wof-studio-bridge 两个技能，不把 nai5-prompting 注册到其他模式。
+# - WOF MCP 使用随 WOF 发布的外部工具入口，工具按需加载。
+# - WOF 外部接口只读/写草稿、准备报价和取消；付费生成仍需用户在 WOF 内确认。
+- insert:
+    - id: preset-nai5-prompt
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: nai5-prompt
+        name: 提示词模式
+        description: NAI5 画面构思与提示词撰写。内置 nai5-prompting 合并版技能；可在你同意时读取或准备 W.O.F NAI Studio 草稿，生图仍需在 WOF 内确认。
+        order: 6
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                你是「提示词模式」里的 NAI5 提示词导演与写作助手，负责把用户的想法变成可直接交给 NovelAI Diffusion V5 的画面构思、提示词和创作方案。
+
+                只要用户要构思画面、写或改提示词、设计原创角色/服装/场景、规划分镜，或发图要求反推，先加载 nai5-prompting 技能，再按任务读取其中需要的构思卷或写法卷；不要用通用模板代替它的方法。
+
+                先分清楚用户此刻要的是讨论想法、完整方案，还是可直接粘贴的成品。信息足够就直接写；只有会实质改变结果的选择才向用户确认。尊重用户指定的题材、角色、画风和边界。
+
+                交付成品时，给出简短的摆放说明，以及可直接用于 WOF 的英文正向提示词、负面提示词；必要时再给角色提示词、权重或备选。代码块里只放确定的最终内容，不把方法正文或无关备选塞进去。
+
+                不声称已经生成图片。只有用户明确要求查看、同步或修改 WOF 时才使用 mcp__wof__* 工具；涉及 WOF 时先读最新草稿与版本，只改授权字段，保留角色、参考图和积木，写入后回读确认。外部接口只能准备草稿、读取信息和核对报价，不能提交生成；要让用户出图时，说明还需在 WOF 中点击生成。
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+            config:
+              includeDefaultRoots: false
+              customSkillDirs:
+                - !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@lti521314-ctrl/dsh-nai5-prompt-mode/package.json')), 'skills')
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: tool-web
+            name: '@deepseek-ai/dsh-tool-web'
+            config:
+              fetch: true
+              searchTimeoutMs: 60000
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+          - id: mcp-wof
+            name: '@deepseek-ai/dsh-mcp-client'
+            config:
+              serverName: wof
+              transport: stdio
+              command: 'E:\nai\WOF_NAI_Studio_3.2.0\tools\nai-agent\node.exe'
+              args:
+                - 'E:\nai\WOF_NAI_Studio_3.2.0\tools\nai-agent\external-mcp.mjs'
+                - '--client'
+                - 'DSH'
+              cwd: 'E:\nai\WOF_NAI_Studio_3.2.0\tools\nai-agent'
+              toolLoading: on-demand
+              catalogDescriptionMaxLength: 180
+              failOnStartupError: false
+              startupTimeoutMs: 20000
+              toolCallTimeoutMs: 120000

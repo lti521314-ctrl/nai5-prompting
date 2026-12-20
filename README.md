@@ -21,6 +21,10 @@ https://github.com/Miint-Sunny/nai5-prompting
 
 agent 按照仓库中的 [INSTALL.md 配置指南](INSTALL.md)获取文件、放置到当前客户端的技能目录并核对结果。用户无需提前下载或解压；确认可用后，直接描述 OC 设计、画面构思或提示词撰写需求即可。
 
+## DeepSeek Harness 提示词模式
+
+本仓库的 `dsh-prompt-mode/` 额外提供一个 DeepSeek Harness agent preset：新建对话并选择「提示词模式」时，会话会以 NAI5 提示词导演的 persona 启动，并且只加载本包内的 `nai5-prompting` 合并版技能与 WOF 桥接技能。详细说明、安装方法和 WOF 远程控制的能力边界见 [dsh-prompt-mode/README.md](dsh-prompt-mode/README.md)。
+
 ## 备用方式
 
 ### 下载后交给 agent

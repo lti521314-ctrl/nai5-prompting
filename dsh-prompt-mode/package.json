@@ -1,0 +1,21 @@
+{
+  "name": "@lti521314-ctrl/dsh-nai5-prompt-mode",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DeepSeek Harness 提示词模式：仅在选用该模式的会话中加载 nai5-prompting，并通过 W.O.F NAI Studio 的本地 MCP 读取或准备草稿。",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.3.0-rc.4 <0.4.0-0"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "skills",
+    "README.md"
+  ]
+}
