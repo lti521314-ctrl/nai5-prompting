@@ -2,6 +2,8 @@
 
 这是一个 DeepSeek Harness（DSH）的 agent preset 插件包。安装后，新建对话时的模式列表会多出「提示词模式」。只有在选择该模式的新会话里，才会加载完整的 `nai5-prompting` 合并版技能以及 WOF 桥接技能；标准模式、聊天模式和其他模式不受影响。
 
+兼容范围：DSH `>=0.3.0-rc.4 <0.4.0-0` 或 `^0.4.0-rc.1`。本版本（1.1.0）把预设声明检查到 DSH `0.4.0-rc.1`；该版本仍使用相同的 agent preset、技能与 MCP 接口。
+
 ## 包含内容
 
 - `cordis.patch.yml`：声明 `nai5-prompt` preset（显示名「提示词模式」）。

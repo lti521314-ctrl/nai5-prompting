@@ -25,6 +25,8 @@ agent 按照仓库中的 [INSTALL.md 配置指南](INSTALL.md)获取文件、放
 
 本仓库的 `dsh-prompt-mode/` 额外提供一个 DeepSeek Harness agent preset：新建对话并选择「提示词模式」时，会话会以 NAI5 提示词导演的 persona 启动，并且只加载本包内的 `nai5-prompting` 合并版技能与 WOF 桥接技能。详细说明、安装方法和 WOF 远程控制的能力边界见 [dsh-prompt-mode/README.md](dsh-prompt-mode/README.md)。
 
+DSH 插件包 1.1.0 兼容 `>=0.3.0-rc.4 <0.4.0-0` 与 `^0.4.0-rc.1`。
+
 ## 备用方式
 
 ### 下载后交给 agent
