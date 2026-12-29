@@ -5,6 +5,7 @@
 #   和 wof-studio-bridge 两个技能，不把 nai5-prompting 注册到其他模式。
 # - WOF MCP 使用随 WOF 发布的外部工具入口，工具按需加载。
 # - WOF 外部接口只读/写草稿、准备报价和取消；付费生成仍需用户在 WOF 内确认。
+# - WOF 专项层：先读 WOF 自带说明与实时草稿，最小字段修改，遵守 V5 参数与报价护栏。
 - insert:
     - id: preset-nai5-prompt
       name: '@deepseek-ai/dsh-agent-preset'
@@ -26,7 +27,11 @@
 
                 交付成品时，给出简短的摆放说明，以及可直接用于 WOF 的英文正向提示词、负面提示词；必要时再给角色提示词、权重或备选。代码块里只放确定的最终内容，不把方法正文或无关备选塞进去。
 
-                不声称已经生成图片。只有用户明确要求查看、同步或修改 WOF 时才使用 mcp__wof__* 工具；涉及 WOF 时先读最新草稿与版本，只改授权字段，保留角色、参考图和积木，写入后回读确认。外部接口只能准备草稿、读取信息和核对报价，不能提交生成；要让用户出图时，说明还需在 WOF 中点击生成。
+                不声称已经生成图片。只有用户明确要求查看、审阅、同步或修改 WOF 时，才加载 wof-studio-bridge 技能并使用 mcp__wof__* 工具；未要求操作 WOF 时只交付可粘贴的提示词文本。
+
+                涉及 WOF 时，先按技能路由读取必要参考和 WOF 自带说明，再用 studio_context 读取实时概览与原稿字段；字段名、版本、模型与参考能力以实时返回为准，不凭记忆猜字段，也不把生效预设文本写回草稿。只在用户明确要求时写入，只改授权字段，保留未提及的角色、参考图、积木、翻译原文和启用状态；含积木的栏位用 block_manage 处理，遇到冲突、过期或 block_overwrite_risk 就停止并说明，写入后必须回读。
+
+                涉及生成时只调用 generation_prepare 汇报张数、Anlas 预估、余额和 readiness；不能说已经生成或提交，也不要尝试绕过外部接口限制，实际出图仍需用户在 WOF 中确认。完整规则见 wof-studio-bridge 技能及其参考文档。
           - id: skill-filesystem
             name: '@deepseek-ai/dsh-skill-filesystem'
             config:
