@@ -46,6 +46,8 @@ E:\nai\WOF_NAI_Studio_3.2.0
 
 如果你的 WOF 3.4.0 安装位置不同（例如目录名为 `WOF_NAI_Studio_3.4.0`），修改 `mcp-wof` 行的 `command`、`args`、`cwd`，三个路径都要指向实际运行的 WOF 安装。连接旧版时 `section_*` 等 3.4.0 动作不可用；本插件会以当前工具列表为准。
 
+**更新 WOF 前请先完全退出 DSH 和 WOF。** 在提示词模式运行期间，DSH 会启动 WOF 安装目录内的 `external-mcp.mjs` 进程；该进程可能占用旧目录中的文件，导致 WOF 便携版自更新在移动旧程序时失败（本机 3.4.0 更新就曾因此失败）。更新完成并重启 WOF 后，再启动 DSH；若安装目录名变了，同步修改上面的 `mcp-wof` 路径。
+
 ## 使用方式
 
 新建对话 → 选择「提示词模式」→ 直接描述想要的人、场景、情绪、镜头或角色设定。助手会加载 `nai5-prompting`，需要时读取构思卷或写法卷；在定稿或填入 WOF 前，按 [WOF 补全联动](skills/wof-studio-bridge/references/wof-completion.md) 挑 1–3 个具体锚点，调用 WOF 的 `tag_query`、`tag_related`（必要时 `wiki_query`）筛选本地标签/共现候选，再交付可直接粘贴到 WOF 的正向、负向提示词。补全只用于合适的 Tag/关键词，不会把 NAI5 自然语言强改成 Tag；WOF 不可用时直接交付未补全文本。
