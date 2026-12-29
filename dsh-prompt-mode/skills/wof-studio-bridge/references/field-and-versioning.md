@@ -20,6 +20,16 @@
 
 常见别名可以提示旧写法，但不能代替原稿字段：`clear_characters→characters`、`seed_lock→seed`、`quality_toggle→quality_preset`。只有在本次原稿和工具说明支持时才使用。
 
+## 提示词分区（WOF 3.4.0+）
+
+WOF 3.4.0 允许在主正向 `main` 与主负面 `negative` 中使用提示词分区。分区标题、折叠状态不会发给生图模型；停用的分区会跳过整段内容。分区不是积木，也不是新的提示词字段。
+
+- 先读草稿 `documents` 中的正文、分区和实例状态；操作时每次给 `mcp__wof__block_manage` 传 `scope`（`main` 或 `negative`）和最新 `expected_draft_version`。
+- 新增或整理分区用 `section_add`：按原顺序一次提交 `sections`，每项写 `title` 和 `anchor` 或 `offset`；从头开始时用 `offset: 0`。偏移量按包含积木标记的原始正文计算（UTF-16 单元），要避开权重内部和已有分隔符。
+- 修改已有分区用 `section_update`：传 `section_id` 及要改的 `title`、`enabled`、从零开始的 `position` 或本区 `text`。移动或改写本区时保留全部积木标记及顺序，区间分隔符由 WOF 编辑。
+- `section_remove` 只去掉指定分区的分隔，不删除生成文字；如果相邻区启用状态不同，先和用户确认需要保留哪些生成内容。
+- 上面的 `section_*` 动作只在 WOF 3.4.0+ 可用。连接 3.2.0 或当前工具列表没有这些动作时，不要调用；把它们当作普通正文/积木处理，或请用户先升级 WOF。
+
 ## prompt_update 最小补丁
 
 1. 明确用户授权的改动集合；只把确实变化的字段放进 `changes`。
@@ -27,6 +37,7 @@
 3. 只改用户点名的内容；未提到的角色栏、负面、参考图、积木、翻译原文和启用状态保持原样。
 4. 通过 `include:["draft"]` 请求回读；以返回的回读结果为准，而不是以提交的 `changes` 猜测成功。
 5. 如果返回 `block_overwrite_risk`，说明该栏包含积木或结构保护，停止整栏写入并改用 `block_manage`，或在读取依赖后向用户说明需要的最小积木操作。
+6. 从 [WOF 补全联动](wof-completion.md) 采纳的候选只替换对应词本身：保持权重括号、`::`、逗号、角色栏和自然语言句子不被破坏；补全采用/未采用说明写在给用户的回复里，不写进提示词字段。多图张数用 `generation_prepare` 的 `images_per_request`，保持 `n_samples=1`，不要用 `n_samples` 控制张数。
 
 不要用 `prompt_set` 或其他整套卡组操作来“顺便”替换主提示词、负面和角色列表，除非用户明确要求整套替换。不要通过写入别名、清空未提及字段或重建角色数组来绕过版本检查。
 

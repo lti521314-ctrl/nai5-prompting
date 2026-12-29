@@ -1,6 +1,6 @@
 # V5 与 WOF 参数护栏
 
-本文件是 `wof-studio-bridge` 的速查提醒，不是模型规格的最终来源。涉及 WOF 当前模型和参数时，先读 `studio_context(scope=summary/draft)`；必要时先用 `mcp__wof__studio_skills`（无参数）列出技能，再按返回的 `key` / `path` 读取 WOF 自带的 `builtin/nai-prompt` 中 `references/models-v5.md`。实时返回与 WOF 自带说明优先。
+本文件是 `wof-studio-bridge` 的速查提醒，不是模型规格的最终来源。本插件只针对 **NAI5 / NovelAI Diffusion V5**，不把其他模型的专用控制词、画质前缀、LoRA 触发词、采样器或工作流设置套到 V5。涉及 WOF 当前模型和参数时，先读 `studio_context(scope=summary/draft)`；必要时先用 `mcp__wof__studio_skills`（无参数）列出技能，再按返回的 `key` / `path` 读取 WOF 自带的 `builtin/nai-prompt` 中 `references/models-v5.md`。实时返回与 WOF 自带说明优先。
 
 ## 先确认目标
 
@@ -31,8 +31,13 @@
 - 画面文字：V5 支持多语言文字。用 `Text:` 引出原文，`Text:` 与原文放在实际发送文本靠后处；多段文字可共用一个 `Text:`，段间空行。Standard 和 Light 质量预设含 `no text`，可能干扰短文字，处理前需确认质量预设。
 - 这些 Tag 不是“越多越好”的默认清单；叙事表达优先服从用户的画面目标和 nai5 的写法判断。
 
+## WOF 补全候选怎么用
+
+`tag_query`、`tag_related`、`wiki_query` 可以帮助查找 WOF 本地标签目录和共现数据中的候选；它们不改变 NAI5 的写法原则。补全候选只有在能补足画面信息、且符合用户目标时才采用；V5 接受自然语言，不需要把每个词都变成 Tag。不要添加其他模型专用的质量前缀、LoRA 触发词或 `score_*` 类控制词；详细流程见 [wof-completion.md](wof-completion.md)。
+
 ## 生成参数与参考图
 
+- **WOF 3.4.0 画布与张数**：草稿宽度和高度都取 64 的倍数，总面积最多 **3,145,728 像素**。单次多图张数用 `generation_prepare` 的 `images_per_request` 设置（1–6，实际受返回上限约束），草稿保留 `n_samples=1`；不要用 `n_samples` 控制张数，也不要为了“高清”擅自把尺寸调到超限。
 - 草稿里已有哪些参数字段、当前值、允许范围，以 `studio_context(scope=draft)` 和 WOF 自带说明为准。不要照搬 V4/V4.5 的采样参数；WOF 的 `prompt_set` 也明确把 `noise_schedule`、`smea*`、`variety_plus` 视为 V4/V4.5 专属项。
 - 切换模型时，按 `prompt_update` 的实时说明在 `changes` 中提供模型相关字段，并为每个改动字段在 `expected` 中提供最新版本；需要时同时带采样器版本。
 - 参考图、源图、蒙版用 `reference_manage`，写入要带 `expected_draft_version`。参考是否参与、为什么未参与，用 `reference_manage(action="list")` 的 `enabled`、`participates`、`inactive_reason` 判断。

@@ -1,8 +1,8 @@
 {
   "name": "@lti521314-ctrl/dsh-nai5-prompt-mode",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
-  "description": "DeepSeek Harness 提示词模式：仅在选用该模式的会话中加载 nai5-prompting，并通过 W.O.F NAI Studio 的本地 MCP 读取或准备草稿。",
+  "description": "DeepSeek Harness 提示词模式：仅在选用该模式的会话中加载 nai5-prompting，并通过 W.O.F NAI Studio 的本地 MCP 与标签/共现补全数据撰写、补全或准备草稿。",
   "license": "GPL-3.0-only",
   "type": "module",
   "dsh": {
